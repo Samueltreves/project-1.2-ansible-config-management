@@ -31,7 +31,9 @@ jobs:
           ansible-galaxy collection install community.general
 
       - name: Run ansible-lint
-        run: ansible-lint playbooks/ roles/
+        run: |
+          echo "ci-dummy-vault-pass" > .vault_pass
+          ansible-lint playbooks/ roles/
 
   molecule:
     name: Molecule Role Tests
@@ -55,4 +57,6 @@ jobs:
         working-directory: roles/nginx
         env:
           ANSIBLE_ROLES_PATH: "${{ github.workspace }}/roles"
-        run: molecule test
+        run: |
+          echo "ci-dummy-vault-pass" > ../../.vault_pass
+          molecule test
