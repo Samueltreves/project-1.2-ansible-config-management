@@ -26,7 +26,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install ansible-lint
-        run: pip install ansible-core ansible-lint
+        run: pip install ansible-core ansible-lint pip install ansible-core ansible-lintpip install ansible-core ansible-lint ansible-galaxy collection install community.general
 
       - name: Run ansible-lint
         run: ansible-lint playbooks/ roles/
