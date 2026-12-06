@@ -1,6 +1,6 @@
 # Production-Grade Server Configuration Management with Ansible
 
-    
+
 
 Enterprise-grade Infrastructure-as-Code (IaC) and Configuration Management repository designed for automated, idempotent, and zero-touch server provisioning. This project provisions a bare-metal or fresh Ubuntu 22.04 EC2 instance from zero to a hardened production state with Docker, an Nginx reverse proxy, strict firewalling, encrypted secrets, and automated CI/CD testing.
 
