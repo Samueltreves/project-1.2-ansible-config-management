@@ -10,7 +10,7 @@ Enterprise-grade Infrastructure-as-Code (IaC) and Configuration Management repos
 
 The infrastructure enforces strict network isolation and defense-in-depth. External traffic is filtered through UFW and terminated at the Nginx reverse proxy, while backend application containers are bound strictly to localhost (127.0.0.1) to prevent Docker iptables UFW-bypass vulnerabilities.
 
-text
+```text
 +-----------------------------------------------------------------------------------+
 |                        CI/CD & Control Plane (GitHub Actions)                     |
 |                                                                                   |
@@ -38,7 +38,7 @@ text
 
 ## Repository Structure
 
-text
+```text
 project-1.2-ansible-config-management/
 ├── .github/workflows/ansible-ci.yml   # Two-stage Fail-Fast CI pipeline (Lint + Molecule)
 ├── playbooks/site.yml                 # Master orchestration playbook (Roles + Post-Tasks)
@@ -81,7 +81,7 @@ project-1.2-ansible-config-management/
 
 ### 1. Control Node Setup
 
-bash
+```bash
 python3 -m venv ~/.venvs/ansible-molecule
 source ~/.venvs/ansible-molecule/bin/activate
 pip install ansible-core ansible-lint molecule "molecule-plugins[docker]" docker requests
@@ -90,21 +90,21 @@ ansible-galaxy collection install community.general community.docker ansible.pos
 
 ### 2. Configure Ansible Vault
 
-bash
+```bash
 echo "your-secure-vault-password" > .vault_pass
 chmod 600 .vault_pass
 
 
 ### 3. Run Local Quality & Integration Tests
 
-bash
+```bash
 ansible-lint playbooks/ roles/
 cd roles/nginx && molecule test
 
 
 ### 4. Full End-to-End Provisioning
 
-bash
+```bash
 ansible-playbook -i inventory/staging playbooks/site.yml
 ansible-playbook -i inventory/staging playbooks/site.yml --tags deploy_app
 
