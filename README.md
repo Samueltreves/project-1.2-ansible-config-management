@@ -48,6 +48,7 @@ project-1.2-ansible-config-management/
 │   └── nginx/                         # Nginx reverse proxy, Jinja2 config, Molecule tests
 ├── ansible.cfg                        # Global Ansible settings, roles path & vault config
 └── .gitignore                         # Excludes .vault_pass, retry files, and local venvs
+```
 
 
 ---
